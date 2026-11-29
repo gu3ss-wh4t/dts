@@ -61,6 +61,7 @@ changedelete
 chromaprint
 chwd
 cifs
+cinhimbnkkaeohfgghhklpknlkffjgod
 clippy
 cmdheight
 Cmdline
@@ -89,6 +90,7 @@ dbus
 dconf
 debugedit
 devicons
+dfiles
 diffopt
 diffthis
 diffutils
@@ -265,6 +267,7 @@ micmute
 mikavilpas
 mirrorlist
 mitchellh
+mjoklplbddabcmpepnokjaffbmgbkkgg
 mkbhd
 mplementation
 mpris

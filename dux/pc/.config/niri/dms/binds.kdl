@@ -18,15 +18,14 @@ binds {
     Mod+N hotkey-overlay-title="Notification Center" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
     Mod+Shift+N hotkey-overlay-title="Notepad" { spawn "dms" "ipc" "call" "notepad" "toggle"; }
     //# Custom applications (Alt-Launch)
-    Mod+Alt+K hotkey-overlay-title="Password Manager" { spawn "keepassxc"; }
     Mod+Alt+C hotkey-overlay-title="VS Code" { spawn "code"; }
-    Mod+Alt+V hotkey-overlay-title="NVIM" { spawn "ghostty" "-e" "nvim"; }
-    Mod+Alt+H hotkey-overlay-title="Happ" { spawn "happ"; }
-    Mod+Alt+S hotkey-overlay-title="SuperProductivity" { spawn "super-productivity"; }
-    Mod+Alt+T hotkey-overlay-title="Telegram" { spawn "gtk-launch" "org.telegram.desktop.desktop"; }
-    Mod+Alt+Y hotkey-overlay-title="YouTube" { spawn "gtk-launch" "chrome-agimnkijcaahngcdmfeangaknmldooml-Default"; }
-    Mod+Alt+M hotkey-overlay-title="YT Music" { spawn "gtk-launch" "chrome-cinhimbnkkaeohfgghhklpknlkffjgod-Default"; }
     Mod+Alt+G hotkey-overlay-title="Git" { spawn "gtk-launch" "chrome-mjoklplbddabcmpepnokjaffbmgbkkgg-Default"; }
+    Mod+Alt+H hotkey-overlay-title="Happ" { spawn "happ"; }
+    Mod+Alt+K hotkey-overlay-title="Password Manager" { spawn "keepassxc"; }
+    Mod+Alt+M hotkey-overlay-title="YT Music" { spawn "gtk-launch" "chrome-cinhimbnkkaeohfgghhklpknlkffjgod-Default"; }
+    Mod+Alt+T hotkey-overlay-title="Telegram" { spawn "gtk-launch" "org.telegram.desktop.desktop"; }
+    Mod+Alt+V hotkey-overlay-title="NVIM" { spawn "ghostty" "-e" "nvim"; }
+    Mod+Alt+Y hotkey-overlay-title="YouTube" { spawn "gtk-launch" "chrome-agimnkijcaahngcdmfeangaknmldooml-Default"; }
     //# Plugins
     Print { spawn "dms" "ipc" "call" "screenshotPlus" "capture"; } //% Overrides default print below
 
