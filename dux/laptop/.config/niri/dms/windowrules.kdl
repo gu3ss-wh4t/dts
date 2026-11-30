@@ -24,21 +24,18 @@ window-rule {
     default-window-height { proportion 0.75; }
 }
 
-// @id=wr_1794323159991570740 @name=Happ
-window-rule {
-    match app-id="^Happ$"
-    open-floating true
-    open-focused true
-    default-column-width { fixed 1000; }
-    default-window-height { fixed 800; }
-    max-width 1000
-    max-height 800
-}
-
 // @id=wr_1795101335159242352 @name=Stremio
 window-rule {
     match app-id="^Stremio$"
     open-fullscreen true
+}
+
+// @id=wr_1796039214551780830 @name=Happ
+window-rule {
+    match app-id="^Happ$"
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { proportion 0.5; }
 }
 
 // @id=dms-window-opaque @name=DMS Window Opaque
