@@ -9,7 +9,7 @@ return {{ -- # Bearded Theme
   end,
   config = function()
     require("bearded").setup({
-      flavor = "black-&-gold",
+      flavor = "black-&-amethyst",
       transparent = true,
       bold = true,
       italic = true,
@@ -26,10 +26,10 @@ return {{ -- # Bearded Theme
     local lualine = require('lualine')
     local colors = {
       bg = '#000000',
-      fg = '#3600aa',
+      fg = '#aa90e1',
       yellow = '#e4d729',
       cyan = '#59f6ff',
-      darkblue = '#224996',
+      darkblue = '#4a72c2',
       green = '#65be9d',
       orange = '#ff7800',
       violet = '#7aa2f7',

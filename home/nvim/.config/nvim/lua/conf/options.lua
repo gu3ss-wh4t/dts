@@ -2,9 +2,10 @@
 vim.cmd('let g:netrw_banner = 0')
 
 -- @ System clipboard
-vim.schedule(function()
-  vim.opt.clipboard = 'unnamedplus'
-end)
+-- vim.schedule(function()
+  -- vim.opt.clipboard = 'unnamedplus'
+-- end)
+vim.g.clipboard = 'osc52'
 
 -- @ Editor
 vim.o.showmode = false -- disable showing mode below statusline
@@ -25,7 +26,7 @@ vim.opt.termguicolors = true -- colors support
 vim.opt.background = 'dark'
 vim.opt.scrolloff = 15
 vim.opt.signcolumn = 'yes'
-vim.opt.colorcolumn = '74' -- Just smth about a half of my screen
+vim.opt.colorcolumn = '80'
 vim.opt.spelllang = {'en', 'es', 'fr', 'ru'}
 vim.opt.showmatch = true -- Highlight matching brackets
 vim.opt.matchtime = 2 -- How long to show matching bracket

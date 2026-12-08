@@ -19,7 +19,7 @@ binds {
     Mod+Shift+N hotkey-overlay-title="Notepad" { spawn "dms" "ipc" "call" "notepad" "toggle"; }
     //# Custom applications (Alt-Launch)
     Mod+Alt+C hotkey-overlay-title="VS Code" { spawn "code"; }
-    Mod+Alt+G hotkey-overlay-title="Git" { spawn "gtk-launch" "chrome-mjoklplbddabcmpepnokjaffbmgbkkgg-Default"; }
+    Mod+Alt+G hotkey-overlay-title="Google Calendar" { spawn "gtk-launch" "chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default"; }
     Mod+Alt+H hotkey-overlay-title="Happ" { spawn "happ"; }
     Mod+Alt+K hotkey-overlay-title="Password Manager" { spawn "keepassxc"; }
     Mod+Alt+M hotkey-overlay-title="YT Music" { spawn "gtk-launch" "chrome-cinhimbnkkaeohfgghhklpknlkffjgod-Default"; }

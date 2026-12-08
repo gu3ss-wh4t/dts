@@ -4,10 +4,6 @@ local opts = {
   silent = true
 }
 
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ' '
-vim.opt.laststatus = 0
-
 -- @ Splits, Tabs & Window Manipulations
 -- % Splitting & Resizing
 vim.keymap.set("n", "<leader>sv", "<Cmd>vsplit<CR>", {
