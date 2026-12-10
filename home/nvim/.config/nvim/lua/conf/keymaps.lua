@@ -1,4 +1,4 @@
--- ### KEYMAPS ###
+-- !!! KEYMAPS !!!
 local opts = {
   noremap = true,
   silent = true
@@ -26,9 +26,9 @@ vim.keymap.set('n', '<C-A-k>', '<C-w>K', opts) -- Move window above
 vim.keymap.set('n', '<C-A-l>', '<C-w>L', opts) -- Move window right
 
 -- % Resize windows
-vim.keymap.set('n', '<C-Up>', ':resize +2<CR>', opts) -- Increase height
-vim.keymap.set('n', '<C-Down>', ':resize -2<CR>', opts) -- Decrease height
-vim.keymap.set('n', '<C-Left>', ':vertical resize -2<CR>', opts) -- Decrease width
+vim.keymap.set('n', '<C-Up>', ':resize +2<CR>', opts)             -- Increase height
+vim.keymap.set('n', '<C-Down>', ':resize -2<CR>', opts)           -- Decrease height
+vim.keymap.set('n', '<C-Left>', ':vertical resize -2<CR>', opts)  -- Decrease width
 vim.keymap.set('n', '<C-Right>', ':vertical resize +2<CR>', opts) -- Increase width
 
 -- @ Some Basics

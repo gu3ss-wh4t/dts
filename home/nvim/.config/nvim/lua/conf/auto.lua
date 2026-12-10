@@ -1,4 +1,4 @@
--- ### AUTO COMMANDS ###
+-- !!! AUTO COMMANDS !!!
 -- @ Yank highlight
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Yank highlight',
@@ -27,3 +27,11 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.cmd("wincmd L")
   end
 })
+
+-- @ Configure colorcolumn for a specific language
+-- vim.api.nvim_create_autocmd("FileType", {
+-- pattern = "markdown",
+-- callback = function()
+-- vim.opt_local.colorcolumn = "80"
+-- end,
+-- })

@@ -1,4 +1,6 @@
 shell-integration-features = no-cursor
+clipboard-write = allow
+clipboard-read = allow
 cursor-style = underline
 cursor-color = #fc8a20
 cursor-style-blink = true

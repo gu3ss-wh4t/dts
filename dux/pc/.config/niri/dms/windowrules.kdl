@@ -44,14 +44,6 @@ window-rule {
 // @id=wr_1793458430280339662 @name=TG
 window-rule {
     match app-id="^org.telegram.desktop$"
-    open-fullscreen true
-    open-on-output "DVI-D-1"
-}
-
-// @id=wr_1793458453330671792 @name=YT Music
-window-rule {
-    match app-id="^chrome-cinhimbnkkaeohfgghhklpknlkffjgod-Default$"
-    open-fullscreen true
     open-on-output "DVI-D-1"
 }
 
@@ -103,6 +95,18 @@ window-rule {
     open-on-output "DVI-D-1"
     default-column-width { proportion 0.9; }
     default-window-height { proportion 0.9; }
+}
+
+// @id=wr_1796906559019590818 @name=ytm-rs
+window-rule {
+    match app-id="^ytm-rs$"
+    open-on-output "DVI-D-1"
+}
+
+// @id=wr_1796911045317187921 @name=chrome-akpamiohjfcnimfljfndmaldlcfphjmp-Default
+window-rule {
+    match app-id="^chrome-akpamiohjfcnimfljfndmaldlcfphjmp-Default$"
+    open-on-output "DVI-D-1"
 }
 
 // @id=dms-window-opaque @name=DMS Window Opaque

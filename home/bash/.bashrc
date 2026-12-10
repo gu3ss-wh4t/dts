@@ -44,3 +44,5 @@ alias freepacman='sudo rm /var/lib/pacman/db.lck'
 alias proxy='ALL_PROXY=socks5h://127.0.0.1:10808'
 alias cls='clear'
 alias coli='c/coli'
+# uv
+export PATH="/home/asc11/.local/bin:$PATH"

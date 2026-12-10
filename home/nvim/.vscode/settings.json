@@ -1,0 +1,4 @@
+{
+	"Lua.diagnostics.globals": ["vim"],
+	"markdown.validate.enabled": true
+}
