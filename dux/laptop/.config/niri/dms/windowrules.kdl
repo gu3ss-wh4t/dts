@@ -35,7 +35,15 @@ window-rule {
     match app-id="^Happ$"
     open-floating true
     default-column-width { fixed 1000; }
-    default-window-height { proportion 0.5; }
+    default-window-height { proportion 0.8; }
+}
+
+// @id=wr_1796908567482488952 @name=ytm-rs
+window-rule {
+    match app-id="^ytm-rs$"
+    open-floating true
+    default-column-width { proportion 0.70; }
+    default-window-height { proportion 0.90; }
 }
 
 // @id=dms-window-opaque @name=DMS Window Opaque
