@@ -42,8 +42,16 @@ window-rule {
 window-rule {
     match app-id="^ytm-rs$"
     open-floating true
-    default-column-width { proportion 0.70; }
-    default-window-height { proportion 0.90; }
+    default-column-width { proportion 0.7; }
+    default-window-height { proportion 0.9; }
+}
+
+// @id=wr_1797068302073063714 @name=Google Calendar
+window-rule {
+    match app-id="^chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default$"
+    open-floating true
+    default-column-width { proportion 0.9; }
+    default-window-height { proportion 0.9; }
 }
 
 // @id=dms-window-opaque @name=DMS Window Opaque
