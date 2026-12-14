@@ -79,6 +79,7 @@ clippy
 cmdheight
 Cmdline
 codelldb
+cokeline
 colorcolumn
 colorschemes
 Comix
@@ -356,7 +357,9 @@ ocument
 ocumentation
 oggle
 oldfiles
+OLLAMA
 openstreetmap
+opentubex
 orkspace
 overriden
 overridespeeds
@@ -410,6 +413,7 @@ ralt
 rcarriga
 redrawtime
 relativenumber
+resession
 reversemousewheeldirection
 rlxl
 rockspec
@@ -507,6 +511,7 @@ wildignorecase
 wildmenu
 wildmode
 williamboman
+willothy
 winbar
 winblend
 winborder

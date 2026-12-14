@@ -1,5 +1,6 @@
+-- !!! THEMING CONFIG !!!
 return {
-  { -- @ Bearded Theme
+  { --@ Bearded Theme
     "Ferouk/bearded-nvim",
     name = "bearded",
     priority = 1000,
@@ -19,4 +20,16 @@ return {
         vim.cmd.colorscheme("bearded")
       })
     end
-  }, }
+  },
+  { --@ Web Devicons
+    "nvim-tree/nvim-web-devicons",
+    opts = {
+      color_icons = true,
+      default = true,
+      strict = true,
+      variant = "light|dark"
+    }
+  },
+
+
+}

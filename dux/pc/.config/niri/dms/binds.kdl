@@ -25,7 +25,7 @@ binds {
     Mod+Alt+M hotkey-overlay-title="YT Music" { spawn "ytm-rs"; }
     Mod+Alt+T hotkey-overlay-title="Telegram" { spawn "gtk-launch" "org.telegram.desktop.desktop"; }
     Mod+Alt+V hotkey-overlay-title="NVIM" { spawn "ghostty" "-e" "nvim"; }
-    Mod+Alt+Y hotkey-overlay-title="YouTube" { spawn "gtk-launch" "chrome-agimnkijcaahngcdmfeangaknmldooml-Default"; }
+    Mod+Alt+Y hotkey-overlay-title="YouTube" { spawn "opentubex"; }
     //# Plugins
     Print { spawn "dms" "ipc" "call" "screenshotPlus" "capture"; } //% Overrides default print below
 

@@ -30,8 +30,8 @@ window-rule {
 window-rule {
     match app-id="^chrome-fjllepdpgikphekgbinhpdkalliiejdh-Default$"
     open-floating true
-    default-column-width { proportion 0.85; }
-    default-window-height { proportion 0.95; }
+    default-column-width { proportion 0.65; }
+    default-window-height { proportion 0.85; }
 }
 
 // @id=wr_1793458393263772287 @name=YouTube
@@ -82,12 +82,6 @@ window-rule {
     open-on-output "HDMI-A-1"
 }
 
-// @id=wr_1795250865348644065 @name=Git
-window-rule {
-    match app-id="^chrome-mjoklplbddabcmpepnokjaffbmgbkkgg-Default$"
-    open-on-output "DVI-D-1"
-}
-
 // @id=wr_1796649280591499717 @name=Google Calendar
 window-rule {
     match app-id="^chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default$"
@@ -103,9 +97,10 @@ window-rule {
     open-on-output "DVI-D-1"
 }
 
-// @id=wr_1796911045317187921 @name=chrome-akpamiohjfcnimfljfndmaldlcfphjmp-Default
+// @id=wr_1797243715878786082 @name=opentubex
 window-rule {
-    match app-id="^chrome-akpamiohjfcnimfljfndmaldlcfphjmp-Default$"
+    match app-id="^opentubex$"
+    open-maximized true
     open-on-output "DVI-D-1"
 }
 

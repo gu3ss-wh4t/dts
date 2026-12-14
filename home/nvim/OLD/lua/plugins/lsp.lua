@@ -1,14 +1,14 @@
-return {{ -- # Treesitter
+return { { -- # Treesitter
   -- Highlight, edit, and navigate code
   "nvim-treesitter/nvim-treesitter",
   event = "VeryLazy",
   build = ":TSUpdate",
   main = "nvim-treesitter.config", -- Sets main module to use for opts
-  cmd = {"TSUpdateSync", "TSUpdate", "TSInstall"},
-  dependencies = {"nvim-treesitter/nvim-treesitter-textobjects"},
+  cmd = { "TSUpdateSync", "TSUpdate", "TSInstall" },
+  dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
   opts = {
-    ensure_installed = {"bash", "c", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim",
-                        "vimdoc", "rust", "regex", "php", "yaml"},
+    ensure_installed = { "bash", "c", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim",
+      "vimdoc", "rust", "regex", "php", "yaml" },
     -- Autoinstall languages that are not installed
     auto_install = true,
     highlight = {
@@ -16,11 +16,11 @@ return {{ -- # Treesitter
       -- Some languages depend on vim"s regex highlighting system (such as Ruby) for indent rules.
       --  If you are experiencing weird indenting issues, add the language to
       --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-      additional_vim_regex_highlighting = {"ruby"}
+      additional_vim_regex_highlighting = { "ruby" }
     },
     indent = {
       enable = true,
-      disable = {"ruby"}
+      disable = { "ruby" }
     },
     incremental_selection = {
       enable = true,
@@ -91,9 +91,9 @@ return {{ -- # Treesitter
   'stevearc/conform.nvim',
   opts = {
     formatters_by_ft = {
-      lua = {"stylua"},
+      lua = { "stylua" },
       -- Conform will run multiple formatters sequentially
-      python = {"stylua", "black"},
+      python = { "stylua", "black" },
       -- You can customize some of the format options for the filetype (:help conform.format)
       rust = {
         "rustfmt",
@@ -124,16 +124,16 @@ return {{ -- # Treesitter
     automatic_enable = true,
     ensure_installed = {}
   },
-  dependencies = {"mason-org/mason.nvim", "neovim/nvim-lspconfig"}
+  dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" }
 }, { -- # Mason null-ls
   "jay-babu/mason-null-ls.nvim",
-  event = {"BufReadPre", "BufNewFile"},
-  dependencies = {"williamboman/mason.nvim", "nvimtools/none-ls.nvim"},
+  event = { "BufReadPre", "BufNewFile" },
+  dependencies = { "williamboman/mason.nvim", "nvimtools/none-ls.nvim" },
   opts = {
-    ensure_installed = {"clippy", "pylint", "cppcheck", "markdownlint", "pyright", "clangd", "prettierd", "prettier",
-                        "black", "codelldb", "rust_analyzer", "stylua", "lual"}
+    ensure_installed = { "clippy", "pylint", "cppcheck", "markdownlint", "pyright", "clangd", "prettierd", "prettier",
+      "black", "codelldb", "rust_analyzer", "stylua", "lual" }
   }
-}, {"mfussenegger/nvim-dap"}, {"jay-babu/mason-nvim-dap.nvim"}, { -- # Mason Tool Installer
+}, { "mfussenegger/nvim-dap" }, { "jay-babu/mason-nvim-dap.nvim" }, { -- # Mason Tool Installer
   'WhoIsSethDaniel/mason-tool-installer.nvim',
   opts = {
     ensure_installed = {},
@@ -150,161 +150,161 @@ return {{ -- # Treesitter
   'j-hui/fidget.nvim',
   opts = {}
 }, -- Allows extra capabilities provided by blink.cmp
-{ -- # Blink
-  -- For some reason the config below fixed some lua warnings...
-  'saghen/blink.cmp',
-  event = 'InsertEnter',
-  version = '1.*',
-  dependencies = { -- Snippet Engine
-  { -- # LuaSnip
-    'L3MON4D3/LuaSnip',
-    version = '2.*',
-    build = (function()
-      -- Build Step is needed for regex support in snippets.
-      -- This step is not supported in many windows environments.
-      -- Remove the below condition to re-enable on windows.
-      if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
-        return
-      end
-      return 'make install_jsregexp'
-    end)(),
-    dependencies = { -- `friendly-snippets` contains a variety of premade snippets.
-    --    See the README about individual language/framework/plugin snippets:
-    --    https://github.com/rafamadriz/friendly-snippets
-    { -- # friendly-snippets
-      'rafamadriz/friendly-snippets',
-      config = function()
-        require('luasnip.loaders.from_vscode').lazy_load()
-      end
-    }},
-    opts = {}
-  }, 'folke/lazydev.nvim', 'Exafunction/codeium.nvim'},
-  --- @module 'blink.cmp'
-  --- @type blink.cmp.Config
-  opts = {
-    keymap = {
-      -- 'default' (recommended) for mappings similar to built-in completions
-      --   <c-y> to accept ([y]es) the completion.
-      --    This will auto-import if your LSP supports it.
-      --    This will expand snippets if the LSP sent a snippet.
-      -- 'super-tab' for tab to accept
-      -- 'enter' for enter to accept
-      -- 'none' for no mappings
-      --
-      -- For an understanding of why the 'default' preset is recommended,
-      -- you will need to read `:help ins-completion`
-      --
-      -- No, but seriously. Please read `:help ins-completion`, it is really good!
-      --
-      -- All presets have the following mappings:
-      -- <tab>/<s-tab>: move to right/left of your snippet expansion
-      -- <c-space>: Open menu or open docs if already open
-      -- <c-n>/<c-p> or <up>/<down>: Select next/previous item
-      -- <c-e>: Hide menu
-      -- <c-k>: Toggle signature help
-      --
-      -- See :h blink-cmp-config-keymap for defining your own keymap
-      preset = 'default',
-      ["<Enter>"] = {"accept", "fallback"}
+  { -- # Blink
+    -- For some reason the config below fixed some lua warnings...
+    'saghen/blink.cmp',
+    event = 'InsertEnter',
+    version = '1.*',
+    dependencies = { -- Snippet Engine
+      {            -- # LuaSnip
+        'L3MON4D3/LuaSnip',
+        version = '2.*',
+        build = (function()
+          -- Build Step is needed for regex support in snippets.
+          -- This step is not supported in many windows environments.
+          -- Remove the below condition to re-enable on windows.
+          if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
+            return
+          end
+          return 'make install_jsregexp'
+        end)(),
+        dependencies = { -- `friendly-snippets` contains a variety of premade snippets.
+          --    See the README about individual language/framework/plugin snippets:
+          --    https://github.com/rafamadriz/friendly-snippets
+          { -- # friendly-snippets
+            'rafamadriz/friendly-snippets',
+            config = function()
+              require('luasnip.loaders.from_vscode').lazy_load()
+            end
+          } },
+        opts = {}
+      }, 'folke/lazydev.nvim', 'Exafunction/codeium.nvim' },
+    --- @module 'blink.cmp'
+    --- @type blink.cmp.Config
+    opts = {
+      keymap = {
+        -- 'default' (recommended) for mappings similar to built-in completions
+        --   <c-y> to accept ([y]es) the completion.
+        --    This will auto-import if your LSP supports it.
+        --    This will expand snippets if the LSP sent a snippet.
+        -- 'super-tab' for tab to accept
+        -- 'enter' for enter to accept
+        -- 'none' for no mappings
+        --
+        -- For an understanding of why the 'default' preset is recommended,
+        -- you will need to read `:help ins-completion`
+        --
+        -- No, but seriously. Please read `:help ins-completion`, it is really good!
+        --
+        -- All presets have the following mappings:
+        -- <tab>/<s-tab>: move to right/left of your snippet expansion
+        -- <c-space>: Open menu or open docs if already open
+        -- <c-n>/<c-p> or <up>/<down>: Select next/previous item
+        -- <c-e>: Hide menu
+        -- <c-k>: Toggle signature help
+        --
+        -- See :h blink-cmp-config-keymap for defining your own keymap
+        preset = 'default',
+        ["<Enter>"] = { "accept", "fallback" }
 
-      -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
-      --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
-    },
-
-    appearance = {
-      -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
-      -- Adjusts spacing to ensure icons are aligned
-      nerd_font_variant = 'mono'
-    },
-
-    completion = {
-      -- By default, you may press `<c-space>` to show the documentation.
-      -- Optionally, set `auto_show = true` to show the documentation after a delay.
-      documentation = {
-        auto_show = true,
-        auto_show_delay_ms = 500
+        -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
+        --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
       },
-      -- nvim-highlight-colors plugin integration 
-      menu = {
-        draw = {
-          components = {
-            -- customize the drawing of kind icons
-            kind_icon = {
-              text = function(ctx)
-                -- default kind icon
-                local icon = ctx.kind_icon
-                -- if LSP source, check for color derived from documentation
-                if ctx.item.source_name == "LSP" then
-                  local color_item = require("nvim-highlight-colors").format(ctx.item.documentation, {
-                    kind = ctx.kind
-                  })
-                  if color_item and color_item.abbr ~= "" then
-                    icon = color_item.abbr
+
+      appearance = {
+        -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
+        -- Adjusts spacing to ensure icons are aligned
+        nerd_font_variant = 'mono'
+      },
+
+      completion = {
+        -- By default, you may press `<c-space>` to show the documentation.
+        -- Optionally, set `auto_show = true` to show the documentation after a delay.
+        documentation = {
+          auto_show = true,
+          auto_show_delay_ms = 500
+        },
+        -- nvim-highlight-colors plugin integration
+        menu = {
+          draw = {
+            components = {
+              -- customize the drawing of kind icons
+              kind_icon = {
+                text = function(ctx)
+                  -- default kind icon
+                  local icon = ctx.kind_icon
+                  -- if LSP source, check for color derived from documentation
+                  if ctx.item.source_name == "LSP" then
+                    local color_item = require("nvim-highlight-colors").format(ctx.item.documentation, {
+                      kind = ctx.kind
+                    })
+                    if color_item and color_item.abbr ~= "" then
+                      icon = color_item.abbr
+                    end
                   end
-                end
-                return icon .. ctx.icon_gap
-              end,
-              highlight = function(ctx)
-                -- default highlight group
-                local highlight = "BlinkCmpKind" .. ctx.kind
-                -- if LSP source, check for color derived from documentation
-                if ctx.item.source_name == "LSP" then
-                  local color_item = require("nvim-highlight-colors").format(ctx.item.documentation, {
-                    kind = ctx.kind
-                  })
-                  if color_item and color_item.abbr_hl_group then
-                    highlight = color_item.abbr_hl_group
+                  return icon .. ctx.icon_gap
+                end,
+                highlight = function(ctx)
+                  -- default highlight group
+                  local highlight = "BlinkCmpKind" .. ctx.kind
+                  -- if LSP source, check for color derived from documentation
+                  if ctx.item.source_name == "LSP" then
+                    local color_item = require("nvim-highlight-colors").format(ctx.item.documentation, {
+                      kind = ctx.kind
+                    })
+                    if color_item and color_item.abbr_hl_group then
+                      highlight = color_item.abbr_hl_group
+                    end
                   end
+                  return highlight
                 end
-                return highlight
-              end
+              }
             }
           }
         }
-      }
-    },
+      },
 
-    sources = {
-      -- default = { 'lsp', 'path', 'snippets', 'buffer' },
-      default = {'lsp', 'path', 'snippets', 'lazydev'},
-      providers = {
-        lazydev = {
-          module = 'lazydev.integrations.blink',
-          score_offset = 100
-        },
-        codeium = {
-          name = 'Codeium',
-          module = 'codeium.blink',
-          async = true
+      sources = {
+        -- default = { 'lsp', 'path', 'snippets', 'buffer' },
+        default = { 'lsp', 'path', 'snippets', 'lazydev' },
+        providers = {
+          lazydev = {
+            module = 'lazydev.integrations.blink',
+            score_offset = 100
+          },
+          codeium = {
+            name = 'Codeium',
+            module = 'codeium.blink',
+            async = true
+          }
         }
+      },
+
+      snippets = {
+        preset = 'luasnip'
+      },
+
+      -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
+      -- which automatically downloads a prebuilt binary when enabled.
+      --
+      -- By default, we use the Lua implementation instead, but you may enable
+      -- the rust implementation via `'prefer_rust_with_warning'`
+      --
+      -- See :h blink-cmp-config-fuzzy for more information
+      fuzzy = {
+        implementation = 'prefer_rust_with_warning'
+      },
+
+      -- Shows a signature help window while you type arguments for a function
+      signature = {
+        enabled = true
       }
-    },
-
-    snippets = {
-      preset = 'luasnip'
-    },
-
-    -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
-    -- which automatically downloads a prebuilt binary when enabled.
-    --
-    -- By default, we use the Lua implementation instead, but you may enable
-    -- the rust implementation via `'prefer_rust_with_warning'`
-    --
-    -- See :h blink-cmp-config-fuzzy for more information
-    fuzzy = {
-      implementation = 'prefer_rust_with_warning'
-    },
-
-    -- Shows a signature help window while you type arguments for a function
-    signature = {
-      enabled = true
     }
-  }
-}, { -- # nvim-lspconfig
+  }, { -- # nvim-lspconfig
   'neovim/nvim-lspconfig',
   event = "VeryLazy",
-  dependencies = {'mason-org/mason.nvim', 'mason-org/mason-lspconfig.nvim', 'WhoIsSethDaniel/mason-tool-installer.nvim',
-                  'j-hui/fidget.nvim', 'saghen/blink.cmp'},
+  dependencies = { 'mason-org/mason.nvim', 'mason-org/mason-lspconfig.nvim', 'WhoIsSethDaniel/mason-tool-installer.nvim',
+    'j-hui/fidget.nvim', 'saghen/blink.cmp' },
   config = function()
     -- Brief aside: **What is LSP?**
     --
@@ -359,9 +359,9 @@ return {{ -- # Treesitter
 
         -- Execute a code action, usually your cursor needs to be on top of an error
         -- or a suggestion from your LSP for this to activate.
-        map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction', {'n', 'x'})
+        map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction', { 'n', 'x' })
 
-        map('<leader>cd', vim.lsp.buf.hover, '[C]ode [D]ocumentation', {'n', 'x'})
+        map('<leader>cd', vim.lsp.buf.hover, '[C]ode [D]ocumentation', { 'n', 'x' })
 
         -- Find references for the word under your cursor.
         map('gr', function()
@@ -427,13 +427,13 @@ return {{ -- # Treesitter
           local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', {
             clear = false
           })
-          vim.api.nvim_create_autocmd({'CursorHold', 'CursorHoldI'}, {
+          vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
             buffer = event.buf,
             group = highlight_augroup,
             callback = vim.lsp.buf.document_highlight
           })
 
-          vim.api.nvim_create_autocmd({'CursorMoved', 'CursorMovedI'}, {
+          vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
             buffer = event.buf,
             group = highlight_augroup,
             callback = vim.lsp.buf.clear_references
@@ -523,15 +523,15 @@ return {{ -- # Treesitter
               callSnippet = 'Replace'
             },
             -- Following runtime, diagnostics & workspace are needed
-            -- to explicitly disable lua 'undefined globals' warnings 
+            -- to explicitly disable lua 'undefined globals' warnings
             runtime = {
               -- Tell the language server which version of Lua you're using (most likely LuaJIT in the case of Neovim)
               version = "LuaJIT"
             },
             diagnostics = {
               -- Get the language server to recognize the `vim` global
-              globals = {"vim"},
-              disable = {'missing-fields', 'undefined-field'}
+              globals = { "vim" },
+              disable = { 'missing-fields', 'undefined-field' }
             },
             workspace = {
               -- Make the server aware of Neovim runtime files
@@ -600,7 +600,7 @@ return {{ -- # Treesitter
       name = "lldb"
     }
 
-    dap.configurations.rust = {{
+    dap.configurations.rust = { {
       name = "Launch Rust Program",
       type = "lldb",
       request = "launch",
@@ -609,12 +609,12 @@ return {{ -- # Treesitter
       end,
       cwd = '${workspaceFolder}',
       stopOnEntry = false
-    }}
+    } }
 
-    vim.keymap.set('n', '<F5>', dap.continue) -- Start or continue debugging
-    vim.keymap.set('n', '<F10>', dap.step_over) -- Step over
-    vim.keymap.set('n', '<F11>', dap.step_into) -- Step into
-    vim.keymap.set('n', '<F12>', dap.step_out) -- Step out
+    vim.keymap.set('n', '<F5>', dap.continue)          -- Start or continue debugging
+    vim.keymap.set('n', '<F10>', dap.step_over)        -- Step over
+    vim.keymap.set('n', '<F11>', dap.step_into)        -- Step into
+    vim.keymap.set('n', '<F12>', dap.step_out)         -- Step out
     vim.keymap.set('n', '<F9>', dap.toggle_breakpoint) -- Toggle breakpoint
 
     vim.keymap.set("n", "<Leader>dl", dap.step_into, {
@@ -641,17 +641,16 @@ return {{ -- # Treesitter
     vim.keymap.set("n", "<Leader>dr", dap.run_last, {
       desc = "Debugger run last"
     })
-
   end
 }, { -- # nvim-dap-ui
   'rcarriga/nvim-dap-ui',
-  dependencies = {"mfussenegger/nvim-dap", "nvim-neotest/nvim-nio"},
+  dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" },
   config = function()
     require("dapui").setup()
   end
 }, { -- # crates
   'saecki/crates.nvim',
-  ft = {"toml"},
+  ft = { "toml" },
   config = function()
     require("crates").setup {
       completion = {
@@ -661,9 +660,9 @@ return {{ -- # Treesitter
       }
     }
     require('cmp').setup.buffer({
-      sources = {{
+      sources = { {
         name = "crates"
-      }}
+      } }
     })
   end
-}}
+} }

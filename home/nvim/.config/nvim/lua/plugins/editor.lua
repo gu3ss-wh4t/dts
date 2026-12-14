@@ -1,3 +1,4 @@
+-- !!! EDITOR CONFIG !!!
 return {
   { --@ Colorcolumn
     "m4xshen/smartcolumn.nvim",
@@ -20,4 +21,13 @@ return {
       scope = "file",
     }
   },
+  { --@ Highlight-colors
+    'brenoprata10/nvim-highlight-colors',
+    config = function()
+      require("nvim-highlight-colors").setup {
+        render = 'foreground'
+      }
+    end
+  },
+
 }

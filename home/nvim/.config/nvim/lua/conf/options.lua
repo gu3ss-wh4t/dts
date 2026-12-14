@@ -1,7 +1,7 @@
 -- ### OPTIONS ###
 vim.g.netrw_banner = 0 -- Hide netrw banner
 
--- @ System clipboard
+--@ System clipboard
 vim.opt.clipboard = "unnamedplus"
 vim.g.clipboard = {
   name = "OSC 52",
@@ -18,7 +18,7 @@ vim.g.clipboard = {
 -- % clipboard-write = allow
 -- % clipboard-read = allow
 
--- @ Editor
+--@ Editor
 vim.o.showmode = false -- Hide showing mode below statusline
 vim.o.list = true      -- Display whitespace characters
 vim.opt.listchars = {
@@ -48,7 +48,7 @@ vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use treesitter for foldi
 vim.opt.foldlevel = 99                               -- Keep all folds open by default
 vim.opt.foldlevelstart = 99
 
--- @ Indentation
+--@ Indentation
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
@@ -57,7 +57,7 @@ vim.opt.autoindent = true
 vim.opt.smartindent = true
 vim.o.breakindent = true
 
--- @ File Management
+--@ File Management
 vim.opt.backup = false                       -- Don't create backup files
 vim.opt.writebackup = false                  -- Don't backup before overwriting
 vim.opt.swapfile = false                     -- Don't create swap files
@@ -71,7 +71,7 @@ vim.opt.diffopt:append("vertical")           -- Vertical diff splits
 vim.opt.diffopt:append("algorithm:patience") -- Better diff algorithm
 vim.opt.diffopt:append("linematch:60")       -- Better diff highlighting (smart line matching)
 
--- @ Set undo directory and ensure it exists
+--@ Set undo directory and ensure it exists
 local undodir = "~/.local/share/nvim/undodir" -- Undo directory path
 vim.opt.undodir = vim.fn.expand(undodir)      -- Expand to full path
 local undodir_path = vim.fn.expand(undodir)
@@ -79,7 +79,7 @@ if vim.fn.isdirectory(undodir_path) == 0 then
   vim.fn.mkdir(undodir_path, "p") -- Create if not exists
 end
 
--- @ Search
+--@ Search
 vim.opt.incsearch = true     -- realtime search
 vim.opt.hlsearch = true      -- search highlighting
 vim.opt.inccommand = 'split' -- substitution command preview
@@ -88,7 +88,7 @@ vim.opt.smartcase = true     -- enchanced sensitive search
 vim.opt.grepprg = 'rg --vimgrep'
 vim.opt.grepformat = '%f:%l:%c:%m'
 
--- @ Misc
+--@ Misc
 vim.g.editorconfig = true
 vim.opt.completeopt = "menuone,noinsert,noselect" -- Completion options
 vim.opt.pumheight = 10                            -- Popup menu height
@@ -111,6 +111,6 @@ vim.opt.wildmenu = true                           -- Enable command-line complet
 vim.opt.wildmode = "longest:full,full"            -- Completion mode for command-line
 vim.opt.wildignorecase = true                     -- Case-insensitive tab completion in commands
 
--- @ Cursor
+--@ Cursor
 vim.opt.guicursor =
 "n-v-c:hor20,i-ci-ve:ver25-blinkwait300-blinkon400-blinkoff350,r-cr:hor20-blinkwait300-blinkon400-blinkoff350,o:hor50,sm:block"

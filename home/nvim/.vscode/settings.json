@@ -1,4 +1,12 @@
 {
-	"Lua.diagnostics.globals": ["vim"],
-	"markdown.validate.enabled": true
+	"Lua.diagnostics.globals": [
+		"vim",
+		"globalstatus",
+		"Snacks"
+	],
+	"markdown.validate.enabled": true,
+	"better-todo-tree.tree.showBadges": true,
+	"Lua.diagnostics.disable": [
+		"undefined-doc-name"
+	]
 }
