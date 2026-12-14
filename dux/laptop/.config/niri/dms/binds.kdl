@@ -23,7 +23,7 @@ binds {
     Mod+Alt+V hotkey-overlay-title="NVIM" { spawn "ghostty" "-e" "nvim"; }
     Mod+Alt+H hotkey-overlay-title="Happ" { spawn "happ"; }
     Mod+Alt+T hotkey-overlay-title="Telegram" { spawn "gtk-launch" "org.telegram.desktop.desktop"; }
-    Mod+Alt+Y hotkey-overlay-title="YouTube" { spawn "gtk-launch" "chrome-agimnkijcaahngcdmfeangaknmldooml-Default"; }
+    Mod+Alt+Y hotkey-overlay-title="YouTube" { spawn "opentubex"; }
     Mod+Alt+G hotkey-overlay-title="Google Calendar" { spawn "gtk-launch" "chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default"; }
     Mod+Alt+M hotkey-overlay-title="YT Music" { spawn "ytm-rs"; }
     //# Plugins
