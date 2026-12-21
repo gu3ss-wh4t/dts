@@ -111,6 +111,14 @@ window-rule {
     default-window-height { proportion 0.7; }
 }
 
+// @id=wr_1797784894293767401 @name=org.kde.kdeconnect.app
+window-rule {
+    match app-id="^org.kde.kdeconnect.app$"
+    open-floating true
+    default-column-width { proportion 0.45; }
+    default-window-height { proportion 0.6; }
+}
+
 // @id=dms-window-opaque @name=DMS Window Opaque
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"

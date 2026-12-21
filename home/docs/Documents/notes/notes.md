@@ -26,6 +26,16 @@
     sudo snapper -c home create
     ```
 
+## KDE Connect Setup
+
+Download kdeconnect and check `sudo ufw status`, if its active run:
+```sh
+sudo ufw allow 1714:1764/tcp
+sudo ufw allow 1714:1764/udp
+sudo ufw reload
+```
+Reload KDE Connect and both machines will be shown.
+
 ## Theming
 
     ```sh

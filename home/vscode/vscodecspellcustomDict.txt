@@ -260,6 +260,7 @@ joinpath
 joypixels
 jsonls
 jsregexp
+kdeconnect
 kdheepak
 kdiff
 keepassxc
