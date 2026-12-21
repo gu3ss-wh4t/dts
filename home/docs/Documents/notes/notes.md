@@ -54,14 +54,9 @@ Reload KDE Connect and both machines will be shown.
     # Base packages
     paru -Suy stow
     git clone https://github.com/gu3ss-wh4t/dats
-    paru -Sy --noconfirm 7zip bat eza fastfetch keepassxc lazygit neovim starship tealdeer wikiman yazi zoxide visual-studio-code-bin happ-desktop-bin helium-browser-bin telegram-desktop ttf-cascadia-code-nerd montserrat-ttf ttf-joypixels ttf-fantasque-nerd ytm-rs vlc
-
-    # Dux shell v2.0 at the time of 30.10.26 cachyos's repo missing:
-    paru -S dux-greeter-bin dux-files-bin dux-calendar-bin dux-search-bin
-
-    # Flatpak dolphin version works fine outside the KDE environment
-    # Except icon theming...
-    proxy flatpak install flathub org.kde.dolphin # proxyfy flatpak as it's unable in russia LOL
+    paru -Sy --noconfirm 7zip bat eza fastfetch keepassxc lazygit neovim starship tealdeer wikiman yazi zoxide visual-studio-code-bin happ-desktop-bin helium-browser-bin telegram-desktop ttf-cascadia-code-nerd montserrat-ttf ttf-joypixels ttf-fantasque-nerd ytm-rs vlc flatpak
+    # stremio
+    flatpak install flathub com.stremio.Stremio
     ```
 
 *Plymouth packages*:

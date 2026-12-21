@@ -13,19 +13,6 @@ window-rule {
     open-on-output "DVI-D-1"
 }
 
-// @id=wr_1791371734487799075 @name=Stremio
-window-rule {
-    match app-id="^Stremio$"
-    open-fullscreen true
-    open-on-output "HDMI-A-1"
-}
-
-// @id=wr_1793364492981610382 @name=dev.duxlabs.files
-window-rule {
-    match app-id="^dev.duxlabs.files$"
-    open-on-output "DVI-D-1"
-}
-
 // @id=wr_1793373485765265601 @name=helium.popup
 window-rule {
     match app-id="^chrome-fjllepdpgikphekgbinhpdkalliiejdh-Default$"
@@ -104,19 +91,20 @@ window-rule {
     open-on-output "DVI-D-1"
 }
 
-// @id=wr_1797339743355760987 @name=soffice
-window-rule {
-    match app-id="^soffice$" is-floating=true
-    default-column-width { proportion 0.8; }
-    default-window-height { proportion 0.7; }
-}
-
 // @id=wr_1797784894293767401 @name=org.kde.kdeconnect.app
 window-rule {
     match app-id="^org.kde.kdeconnect.app$"
     open-floating true
     default-column-width { proportion 0.45; }
     default-window-height { proportion 0.6; }
+}
+
+// @id=wr_1797850053219202725 @name=dev.duxlabs.files
+window-rule {
+    match app-id="^dev.duxlabs.files$"
+    open-floating true
+    default-column-width { proportion 0.45; }
+    default-window-height { proportion 0.75; }
 }
 
 // @id=dms-window-opaque @name=DMS Window Opaque
