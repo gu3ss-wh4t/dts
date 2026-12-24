@@ -26,16 +26,6 @@
     sudo snapper -c home create
     ```
 
-## KDE Connect Setup
-
-Download kdeconnect and check `sudo ufw status`, if its active run:
-```sh
-sudo ufw allow 1714:1764/tcp
-sudo ufw allow 1714:1764/udp
-sudo ufw reload
-```
-Reload KDE Connect and both machines will be shown.
-
 ## Theming
 
     ```sh
@@ -48,44 +38,44 @@ Reload KDE Connect and both machines will be shown.
 
 ## Applications
 
-*Default app-list install:*
+*Default app-list install*
 
     ```sh
     # Base packages
     paru -Suy stow
     git clone https://github.com/gu3ss-wh4t/dats
-    paru -Sy --noconfirm 7zip bat eza fastfetch keepassxc lazygit neovim starship tealdeer wikiman yazi zoxide visual-studio-code-bin happ-desktop-bin helium-browser-bin telegram-desktop ttf-cascadia-code-nerd montserrat-ttf ttf-joypixels ttf-fantasque-nerd ytm-rs vlc flatpak
+    paru -Sy --noconfirm 7zip bat eza fastfetch keepassxc lazygit neovim starship tealdeer wikiman yazi zoxide visual-studio-code-bin happ-desktop-bin helium-browser-bin telegram-desktop ttf-cascadia-code-nerd montserrat-ttf ttf-joypixels ttf-fantasque-nerd ytm-rs vlc flatpak okular gimp
     # stremio
     flatpak install flathub com.stremio.Stremio
     ```
 
-*Plymouth packages*:
+*Scanner&Printing*
+```sh
+# Base support for HP printer
+paru -S --needed cups cups-filters ghostscript hplip sane usbutils python-pyqt5 system-config-printer
+
+# Standalone scan app as HP Scan (Bundled with hplip) doesn't work
+paru -S simple-scan
+
+# Use Okular and Gimp for picture or document printing
+```
+
+*KDE Connect Setup*
+Download kdeconnect and check `sudo ufw status`, if its active run:
+```sh
+sudo ufw allow 1714:1764/tcp
+sudo ufw allow 1714:1764/udp
+sudo ufw reload
+```
+Reload KDE Connect and both machines will be shown.
+
+*Plymouth packages*
 `paru -S plymouth-theme-cuts-alt-git plymouth-theme-hexa-retro-git plymouth-theme-square-git plymouth-theme-colorful-loop-git`
 `sudo plymouth-set-default-theme` - show default theme
 `sudo plymouth-set-default-theme -l` - list themes
 `sudo plymouth-set-default-theme -R theme-name`: set a theme
 
 To stow a pacman conf: ```sudo stow -t /etc -S pacman```
-
-### YouTube & Music Web Apps
-
-`grep -ril "YouTube Music" ~/.local/share/applications/` - check app name
-`Mod+Alt+Y hotkey-overlay-title="YouTube" { spawn "gtk-launch" "chrome-agimnkijcaahngcdmfeangaknmldooml-Default"; }` - add bind
-
-### Stremio
-
-Get *aur/stremio*
-Copy a *desktop* file to local dir via:
-`cp /usr/share/applications/com.stremio.stremio.desktop ~/.local/share/applications/`
-Change exec lines in the local desktop file to:
-
-    ```sh
-    Exec=env XDG_CURRENT_DESKTOP=Unity env QT_QPA_PLATFORM=xcb stremio %f ALL_PROXY="socks5://127.0.0.1:1080"
-    TryExec=env XDG_CURRENT_DESKTOP=Unity QT_QPA_PLATFORM=xcb stremio ALL_PROXY="socks5://127.0.0.1:1080"
-
-     # niri+noctalia cachyos doesnt open some apps by default
-    env QT_QPA_PLATFORM=xcb stremio %f
-    ```
 
 ## DuxShell
 

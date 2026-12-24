@@ -107,6 +107,29 @@ window-rule {
     default-window-height { proportion 0.75; }
 }
 
+// @id=wr_1797850814947895741 @name=com.stremio.Stremio
+window-rule {
+    match app-id="^com.stremio.Stremio$"
+    open-fullscreen true
+    open-on-output "HDMI-A-1"
+}
+
+// @id=wr_1797857409829085581 @name=dev.duxlabs.files.chooser
+window-rule {
+    match app-id="^dev.duxlabs.files.chooser$"
+    open-floating true
+    default-column-width { proportion 0.6; }
+    default-window-height { proportion 0.85; }
+}
+
+// @id=wr_1798122345953122104 @name=print
+window-rule {
+    match app-id="^print$"
+    open-floating true
+    default-column-width { proportion 0.4; }
+    default-window-height { proportion 0.75; }
+}
+
 // @id=dms-window-opaque @name=DMS Window Opaque
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
